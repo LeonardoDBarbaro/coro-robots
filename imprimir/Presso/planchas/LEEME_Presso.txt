@@ -1,0 +1,43 @@
+PRESSO · piezas para imprimir (versión medidor en D invertida: base plana arriba, aguja colgando)
+=====================================================
+Todas las piezas ya vienen orientadas para la cama. Medidas en mm.
+
+PIEZA                                   COLOR          SOPORTES
+Presso_Cuerpo.stl                      rojo           frente sobre la cama, soportes de árbol solo donde pida el laminador
+Presso_Tapa_trasera.stl                rojo           no
+Presso_Cabeza.stl                      rojo           frente sobre la cama, soportes de árbol debajo del cuello
+Presso_Cabeza_tapa_trasera.stl         rojo           no
+Presso_marco_del_medidor_en_D...stl    rojo oscuro    no
+Presso_PRUEBA_torres_parlante.stl      rojo           no (frente sobre la cama)
+Presso_ojo... (x2)                     negro          no
+Presso_aguja_negra.stl                 negro          no (buje hacia arriba)
+Presso_cuadrante_D_blanco.stl          blanco/marfil  no
+
+Recomendado: PLA o PETG, capa 0,2, 3 perímetros, relleno 15-20 %.
+Aguja: capa 0,12 para que salga prolija.
+
+ADEMÁS NECESITÁS
+- Micro servo SG90 (mueve la aguja).
+- Acetato transparente (de librería): recortarlo con la plantilla del PDF y pegarlo POR DETRÁS de la ventana.
+- Escala de papel: imprimir Presso_escala_y_acetato.pdf al 100 %, recortar y pegar sobre el cuadrante.
+- 16 imanes Ø6 × 3 (tapa del cuerpo y tapa de la cabeza).
+
+ANTES DE IMPRIMIR EL CUERPO: imprimí Presso_PRUEBA_torres_parlante.stl (el frente con las 4 torres,
+94 × 94 × 15 mm, unos 30-40 min) y probá que los agujeros del parlante coincidan con las torres.
+
+ARMADO DEL PARLANTE (cuadrado 66 × 66, agujeros a 72 mm en diagonal)
+1. Pegar un burlete de goma espuma de 2-3 mm (cinta de burlete autoadhesiva de ferretería) sobre el borde del parlante.
+2. Apoyarlo contra la pared de la rejilla GIRADO 45° (como un rombo): los 4 agujeros caen sobre las 4 torres.
+3. Atornillar con 4 tornillos autorroscantes de 2,5 o 3 mm × 8-10 mm. Apretar sin pasarse: la torre es de plástico.
+
+ARMADO DEL MEDIDOR
+1. Pegar el acetato por detrás, contra la ventana en D.
+2. Pegar la escala de papel sobre el cuadrante blanco (el cuadrante va con la parte plana arriba).
+3. Pegar el cuadrante detrás de la ventana.
+4. Servo SG90 ACOSTADO (lo largo de costado, el eje adelante y arriba a la izquierda del cuerpo del servo):
+   pasar el eje por el agujero del cuadrante. La tapa trasera de la cabeza trae una cuna: al cerrarla
+   (imanes) el servo queda apretado contra el cuadrante. El cable sale por la muesca de abajo a la izquierda.
+5. Llevar el servo al centro (90°) y calzar la aguja apuntando hacia abajo.
+6. Pegar el marco rojo oscuro por fuera, alrededor de la ventana, y los ojos en sus huecos.
+
+PENDIENTE (no frena la impresión): bandeja interna para la placa, se ajusta con las medidas reales.
