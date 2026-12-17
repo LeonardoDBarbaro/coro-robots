@@ -1,0 +1,53 @@
+# Caja a rosca Ø104 v3: rosca trapezoidal (paso 4, 1.4 mm), tope con pestaña, junta de goma eva
+import numpy as np, trimesh
+from manifold3d import Manifold, CrossSection
+D=104.0; CUAD=66.8; MARCO=5.0; BOCA=58.0; FRENTE=3.0; PROF=30.0
+PASO=4.0; H=1.4; JUEGO=0.45; L=12.0; R0=47.0   # R0 = cresta del aro (Ø94 pasa diagonal 93.3)
+JUNTA=1.5   # luz para goma eva de 2 mm (se aplasta)
+FN=240
+R_ESQ=8.0   # radio de las esquinas redondeadas del marco (MEDIR)
+BOCA_D=60.0 # boca redonda al frente (deja ver el cono)
+def cuad_red(lado,rad,h,z):
+    cs=CrossSection.square([lado-2*rad,lado-2*rad],True).offset(rad)
+    return Manifold.extrude(cs,h).translate([0,0,z])
+def cil(d,h,z=0,x=0,y=0,fn=FN): return Manifold.cylinder(h,d/2,d/2,fn).translate([x,y,z])
+def cubo(sx,sy,sz,z=0): return Manifold.cube([sx,sy,sz],True).translate([0,0,z+sz/2])
+def onda(u):  # trapecio 0..1: 30% abajo, 20% sube, 30% arriba, 20% baja
+    u=u%1
+    return np.select([u<.3,u<.5,u<.8],[0,(u-.3)/.2,1],1-(u-.8)/.2)
+def rosca(rbase,largo,z=0):
+    th=np.linspace(0,2*np.pi,FN,endpoint=False)
+    r=rbase+H*onda(th/(2*np.pi))
+    cs=CrossSection([np.c_[r*np.cos(th),r*np.sin(th)]])
+    v=largo/PASO
+    return Manifold.extrude(cs,largo,int(v*40),v*360.0).translate([0,0,z])
+# FRENTE
+za=FRENTE+MARCO
+f=cil(D,za+L)-cil(BOCA_D,FRENTE+1,-0.5)-cuad_red(CUAD,R_ESQ+0.4,MARCO+0.01,FRENTE)
+f=f-Manifold.cylinder(1.2,BOCA_D/2+1.2,BOCA_D/2,FN).translate([0,0,-0.01])  # chaflan de la boca
+f=f-rosca(R0,L+0.02,za-0.01)
+f=f-Manifold.cylinder(1.0,R0+H,R0+H+1.0,FN).translate([0,0,za+L-1.0])  # entrada
+# TAPA (z=0 = cara que mira al parlante)
+rm=R0-JUEGO-H          # raiz del macho
+LT=L-JUNTA             # rosca de la tapa
+PARED=2.0; FL=2.5      # pestaña tope
+h_detras=PROF-MARCO+2
+ri=rm-PARED
+h_t=JUNTA+h_detras+PARED-JUNTA  # altura desde la cara
+t=rosca(rm,LT,0)+cil(2*rm,h_t,0)
+t=t+cil(102.0,FL,LT)                   # pestaña: apoya en la cara trasera del aro = TOPE
+t=t-cil(2*ri,h_detras-JUNTA,-0.01)
+t=t+(cil(2*ri+0.4,3.0,0)-cil(60,5,-1))     # pisador
+t=t-cil(5.1,h_t-(h_detras-JUNTA)+2,h_detras-JUNTA-1,0,-25,24) # cable
+for k in range(30):
+    a=2*np.pi*k/30
+    t=t-cil(2.4,FL+0.2,LT-0.1,51.0*np.cos(a),51.0*np.sin(a),16)  # muescas para agarrar
+def g(m,n):
+    mm=m.to_mesh(); tm=trimesh.Trimesh(mm.vert_properties[:,:3],mm.tri_verts); tm.export(n)
+    print(n,'%.1f x %.1f x %.1f'%tuple(tm.extents),'estanco',tm.is_watertight)
+g(f,'Parlante_frente_rosca_D104_v4.stl')
+g(t.rotate([180,0,0]).translate([0,0,h_t]),'Parlante_tapa_rosca_D104_v4.stl')
+# chequeo armado: tapa en z=za+JUNTA
+tt=t.translate([0,0,za+JUNTA])
+print('interferencia cm3: %.3f'%((f^tt).volume()/1000))
+print('pared min aro %.2f | paso libre Ø%.1f | armado %.1f mm'%(D/2-R0-H,2*R0,za+JUNTA+h_t))

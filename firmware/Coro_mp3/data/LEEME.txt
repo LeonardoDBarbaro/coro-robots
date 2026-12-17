@@ -1,0 +1,3 @@
+Poné acá tu archivo .mp3 (uno solo, de menos de 1,4 MB).
+Para que entre más música: convertilo a 64 kbps mono (por ejemplo con Audacity: Exportar > MP3 > 64 kbps, Mono).
+Después en Arduino IDE: Ctrl+Shift+P > "Upload LittleFS to Pico/ESP8266/ESP32".

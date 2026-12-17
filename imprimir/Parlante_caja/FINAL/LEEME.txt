@@ -1,0 +1,10 @@
+CAJA DEL PARLANTE - VERSION FINAL (probada, quedo de 10). Igual para los 6 robots.
+Parlante 66x66x30 mm, 4 ohm 3 W, agujeros a 72 mm en diagonal.
+
+Parlante_aro_frente_FINAL.stl   (= aro v13)  Ø104 x 23 mm. Cara de la boca en la cama. Capa 0.12, 4 paredes, 15 %.
+Parlante_tapa_FINAL.stl         (= tapa v8/v12) Fondo en la cama. Capa 0.2, 3 paredes. Agujero del cable Ø5.1.
+Parlante_tornillos_x6_FINAL.stl (= v12)      Parados, cabeza en la cama. Capa 0.08-0.1, 100 %, brim 3 mm.
+
+Armado: tornillitos impresos desde atras por los agujeros del parlante al aro;
+la tapa se enrosca hasta la pestaña (solo cierra). Caja armada: Ø104 x 41.5 mm.
+caja_parlante_FINAL.py regenera todo (manifold3d + trimesh).

@@ -1,0 +1,6 @@
+# musica propia: no se sube al repo publico
+firmware/*/data/*.mp3
+
+# notas sacadas de MIDIs con derechos: no se suben al repo publico
+firmware/*/plantasia*.h
+firmware/Coro_plantasia_*/

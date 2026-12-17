@@ -1,0 +1,27 @@
+ESPRESSO - CABEZA AGRANDADA (x1.12 ancho/alto, x1.35 profundidad; cuello en medida original)
+
+VIGENTE
+Espresso_Cabeza_GRANDE_v8.stl          cabeza: soporte del servo (placa detras de las orejas, hueco 24.6x14,
+                                       muesca del cable a la derecha, 2 mm mas abajo) + 2 guias en C en el piso.
+                                       Frente en la cama, capa 0.2, soportes de arbol.
+Espresso_Cabeza_tapa_trasera_GRANDE.stl tapa (sin la cuna vieja)
+Espresso_cuadrante_D_GRANDE / marco_medidor_GRANDE / ojo_GRANDE (x2) / aguja_negra (original)
+Bandeja_placa_estandar.stl             bandeja que entra en las guias (igual en las 6 cabezas).
+                                       Torrecitas a 20.32 mm (8 agujeros) con rosca del parlante v13:
+                                       usar los tornillitos impresos del parlante. Acostada, capa 0.12.
+PRUEBA_guias_C.stl / PRUEBA_soporte_servo / Espresso_PRUEBA_soporte_servo.stl  pruebas chicas.
+
+Placa perforada: 13 x 12 agujeros (~33 x 30 mm), 2 agujeros agrandados a 3.5 mm a 8 pasos.
+Bajan al cuerpo: 2 conectores JST de 5 pines.
+Escala de papel: imprimir el PDF al 112 %.
+PENDIENTE: eje del servo quedo 2 mm mas abajo que el agujero del cuadrante (confirmar).
+Las versiones v2-v7, v9, v10 son intermedias (descartadas).
+
+--- BASE DE ELECTRONICA (cuerpo) ---
+Espresso_Bandeja_base.stl      bandeja (TP4056, MT3608, placa ESP32 24x16 agujeros, pila, botones, LED).
+                               Se atornilla desde abajo con Tornillos_base_x10.stl. Acostada, capa 0.2.
+Cuna_pila_18650_OFICIAL.stl    CUNA OFICIAL (probada, quedo perfecta): Ø18.3, paredes 3 mm sobre el centro,
+                               la pila entra con clic. Es la misma cuna que tiene la bandeja.
+Espresso_Cuerpo_GRANDE.stl     cuerpo +7% ancho, sin torres viejas del parlante, 4 agujeros en el piso.
+Espresso_Tapa_trasera_GRANDE.stl
+Cabeza vigente: Espresso_Cabeza_GRANDE_v11.stl (guias en C para placa de 30 mm, sin bandeja).
