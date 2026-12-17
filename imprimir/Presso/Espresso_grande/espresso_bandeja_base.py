@@ -48,11 +48,7 @@ Bj=Bj+c
 Bj=Bj-box(83.2,146.8,Y0-1,40,-52,-41.7)
 # muesca: al bajar la bandeja pasa al lado de los 2 postes de la tapa trasera (x<83 / >147, z -46..-35.5)
 Bj=Bj-box(70,83.4,Y0-1,40,-52,-35.0)-box(146.6,160,Y0-1,40,-52,-35.0)
-# 2 GANCHOS que sostienen el modulo de salidas: poste atras + labio que pisa el techo de la caja
-for gx in (100.0,130.0):
-    Bj=Bj+box(gx-3,gx+3,YT-0.01,20.6,-41.65,-39.25)
-    Bj=Bj+box(gx-3,gx+3,19.15,20.6,-45.0,-41.6)
-    Bj=Bj+Mf.hull_points([[gx-3,YT,-39.3],[gx+3,YT,-39.3],[gx-3,YT,-36.5],[gx+3,YT,-36.5],[gx-3,YT+2.8,-39.3],[gx+3,YT+2.8,-39.3]])
+# (sin ganchos: el modulo lo sostiene la ranura de la pared y la tapa trasera lo pisa de arriba)
 # --- placa perforada del ESP32 + MAX98357A: 24 x 16 agujeros (61 x 40.6 mm), 4 torrecitas con rosca ---
 PX0,PZ0=105.36,-10.5; PL,PW=40.64,60.96      # x = ancho 40.64, z = largo 60.96
 for i in (1,14):

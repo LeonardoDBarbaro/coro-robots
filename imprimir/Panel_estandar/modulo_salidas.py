@@ -35,6 +35,10 @@ ZI=BZ+PW                                          # cara de adentro de la pared 
 # costillas a los costados, justo atras de la pared: no deja que el modulo salga para afuera al tirar el USB
 for xa,xb,xi in ((-1.2,0.01,-1.2),(W-0.01,W+1.2,W+1.2)):
     f=f+Mf.hull_points([[xa,0,ZI+0.15],[xb,0,ZI+0.15],[xa,H,ZI+0.15],[xb,H,ZI+0.15],[xa,0,ZI+3],[xb,0,ZI+3],[xa,H,ZI+3],[xb,H,ZI+3]])
+# 2 TOPES arriba: la tapa trasera del robot (borde a y 21.7) pisa aca y el modulo no puede subir
+for xb in (18.0,37.0):
+    f=f+Mf.hull_points([[xb,H-0.01,ZI+0.3],[xb+6,H-0.01,ZI+0.3],[xb,H-0.01,ZI+5.0],[xb+6,H-0.01,ZI+5.0],
+                        [xb,H+2.4,ZI+2.7],[xb+6,H+2.4,ZI+2.7],[xb,H+2.4,ZI+5.0],[xb+6,H+2.4,ZI+5.0]])
 for x in (W*0.2,W*0.8):                                                     # ventanitas para el clic de la tapa
     for y0 in (-0.1,H-T-0.1): f=f-box(x-3,x+3,y0,y0+T+0.2,D-1.6,D-0.6)
 # ---------------- TAPA ATRAS (placa) v2 ----------------

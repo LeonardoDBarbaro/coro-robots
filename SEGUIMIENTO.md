@@ -38,10 +38,11 @@ Toda la CAD es código Python (manifold3d + trimesh). Cada script de `imprimir/`
 1. **Frente del módulo de salidas v3** (`imprimir/Panel_estandar/Modulo_salidas_FRENTE.stl`, sale de `modulo_salidas.py`).
    - Ya no tiene trabas flexibles ni guías JST.
    - Tiene costillas a los costados que quedan atrás de la pared, y el rebaje para el keycap de las trabas.
+   - Tiene 2 topes arriba (hasta y 21.4) donde lo pisa el borde de la tapa trasera del robot (y 21.7).
    - Se imprime boca abajo, sin soporte.
 2. **Keycaps de las trabas** (`Keycaps_trabas_x2.stl`, con pestaña): hay que verificar que el latch llegue a engancharlo con el frente rebajado. Si no llega, ese es el problema abierto más viejo.
 3. **Bandeja nueva** (`Espresso_Bandeja_base.stl`, sale de `espresso_bandeja_base.py`).
-   - Tiene 2 ganchos atrás que sostienen el módulo de salidas.
+   - Sin ganchos: los descartamos porque eran frágiles y tapaban los pines de la tapa del módulo.
    - Tiene muescas para pasar al lado de los 2 postes de la tapa trasera (x < 83.4 y x > 146.6, z −46..−35).
    - Los 2 tornillos de atrás del piso se movieron a (85.5, −39.5) y (144.8, −40).
 4. **Cuerpo de Espresso** (`Espresso_Cuerpo_GRANDE.stl`): la ventana de atrás ahora es una **ranura en U abierta hacia arriba**, y tiene los 4 agujeros del piso nuevos. **Imprimirlo después** de validar el frente y la bandeja.
@@ -49,9 +50,9 @@ Toda la CAD es código Python (manifold3d + trimesh). Cada script de `imprimir/`
 
 ### Cómo se arma
 1. Se cablea todo sobre la bandeja: pila, módulo de carga (TP4056+MT3608 en una sola placa), placa del ESP32 y módulo de salidas.
-2. El módulo de salidas se desliza hacia atrás, debajo de los 2 ganchos de la bandeja.
-3. Se baja la bandeja por la abertura de atrás. El módulo entra en la ranura en U, con la pared quedando entre el marco de afuera y la caja.
-4. Se atornilla la bandeja desde abajo con 4 tornillos impresos (`Tornillos_base_x10.stl`).
+2. Se baja la bandeja por la abertura de atrás, junto con el módulo (están unidos por los cables). El módulo entra en la ranura en U, con la pared quedando entre el marco de afuera y la caja.
+3. Se atornilla la bandeja desde abajo con 4 tornillos impresos (`Tornillos_base_x10.stl`).
+4. Se pone la tapa trasera del robot: pisa los 2 topes del módulo y lo traba.
 
 ### Cableado de la botonera (`Diagrama_botonera.png`)
 - **USB-C y latch 1 (encendido):** van directo al módulo de carga. El latch va entre el 5V OUT y el ESP, así carga aunque esté apagado.
