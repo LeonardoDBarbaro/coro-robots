@@ -1,4 +1,16 @@
-# Coro: seguimiento (actualizado al 17/12/2026)
+# Coro: seguimiento (actualizado al 18/12/2026)
+
+## Revisión del 18/12/2026
+
+Usar [las piezas actualizadas](imprimir/Revision_2026_12_18/README.md) para las partes modificadas. Los modelos originales quedan disponibles. Esta sección tiene prioridad sobre las notas del 17/12.
+
+- Espresso lleva la pila adelantada 4 mm. Insertar el módulo desde arriba con el frente afuera. La tapa trasera limita su desplazamiento. Se conserva el módulo original y hay dos variantes del frente para los pulsadores con retención.
+- Placa perforada de 64 × 42,5 mm. Las dos guías en U V2 con base de 3 mm se probaron físicamente en Espresso. Atornillarlas antes de deslizar la placa. El piso lleva cuatro pasantes de 3,8 mm con rebaje de 7,6 mm. Las roscas van en la bandeja.
+- Afrogatto lleva cuerpo hueco con piso integrado y bandeja propia. Para futuras bandejas evaluar subir los postes 3 mm si hay espacio. No se modificó la altura de Espresso.
+- Los seis cuellos tienen tramo liso de 30 mm. Los anillos se imprimen planos, se colocan antes de enroscar y conservan las roscas de cada cuerpo.
+- Imanes de 6 × 3 mm. Rehacer los asientos después de escalar, con diámetro 6,2 mm y profundidad 3 mm más seis cavidades para adhesivo. Usar la última prueba en dos orientaciones. Pendiente validación física.
+- [Cuellos en 3D](docs/Revision_2026_12_18/Coro_Cuellos_3D.html) · [Interior de Espresso](docs/Revision_2026_12_18/Espresso_interior.html) · [Interior de Afrogatto](docs/Revision_2026_12_18/Afrogatto_interior.html). Los visores interiores muestran las presillas anteriores. Usar los STL para fabricar.
+
 
 Proyecto: 6 robots que cantan (Afrogatto, Lumbro, Narirish, Latella, Espresso, Meka). Se imprimen en una Bambu A1 con nozzle 0.4 y cada uno lleva un ESP32.
 Toda la CAD es código Python (manifold3d + trimesh). Cada script de `imprimir/` genera sus STL.
